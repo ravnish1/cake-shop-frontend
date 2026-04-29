@@ -110,37 +110,46 @@ export default function App() {
   };
 
   return (
-    <div className="max-w-md mx-auto min-h-screen bg-amber-50 shadow-xl overflow-hidden relative flex flex-col pb-20">
+    <div className="w-full min-h-screen bg-amber-50 relative flex flex-col pb-20 md:pb-0">
       
-      {/* App Header (Mobile Status Bar Area Simulator) */}
-      <div className="bg-[#FFFBF0] pt-4 pb-3 px-4 flex items-center justify-between sticky top-0 z-10 shadow-sm border-b border-amber-100/50">
-        <div className="flex items-center gap-2">
+      {/* App Header */}
+      <div className="bg-[#FFFBF0] pt-4 pb-3 px-4 md:px-8 flex items-center justify-between sticky top-0 z-40 shadow-sm border-b border-amber-100/50">
+        <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigateTo("home")}>
           <div className="bg-pink-100 p-1.5 rounded-full">
-            <Cake className="w-5 h-5 text-pink-500" />
+            <Cake className="w-6 h-6 text-pink-500" />
           </div>
-          <h1 className="font-bold text-xl text-amber-900 tracking-tight">Sweet Bites</h1>
+          <h1 className="font-bold text-2xl text-amber-900 tracking-tight hover:text-pink-600 transition-colors">Sweet Bites</h1>
+        </div>
+        
+        {/* Desktop Navigation */}
+        <div className="hidden md:flex items-center gap-8">
+          <button onClick={() => navigateTo("home")} className={`font-bold transition-colors ${activeTab === 'home' && !selectedCake ? 'text-pink-600' : 'text-amber-800 hover:text-pink-500'}`}>Home</button>
+          <button onClick={() => navigateTo("catalog")} className={`font-bold transition-colors ${activeTab === 'catalog' && !selectedCake ? 'text-pink-600' : 'text-amber-800 hover:text-pink-500'}`}>Our Cakes</button>
+          <button onClick={() => navigateTo("custom")} className={`font-bold transition-colors ${activeTab === 'custom' && !selectedCake ? 'text-pink-600' : 'text-amber-800 hover:text-pink-500'}`}>Custom Cake</button>
+          <button onClick={() => navigateTo("status")} className={`font-bold transition-colors ${activeTab === 'status' && !selectedCake ? 'text-pink-600' : 'text-amber-800 hover:text-pink-500'}`}>Track Order</button>
+          <button onClick={() => navigateTo("contact")} className="bg-pink-500 hover:bg-pink-600 text-white px-5 py-2 rounded-xl font-bold transition-transform active:scale-95 shadow-md">Call Us</button>
         </div>
       </div>
 
       {/* Main Content Area */}
-      <main className="flex-1 overflow-y-auto fade-in">
+      <main className="flex-1 w-full max-w-6xl mx-auto md:p-6 fade-in">
         {renderView()}
       </main>
 
-      {/* Bottom Navigation */}
-      <nav className="fixed bottom-0 w-full max-w-md bg-white border-t border-amber-100 px-6 py-3 flex justify-between items-center z-20 shadow-[0_-4px_10px_rgba(0,0,0,0.02)]">
-        <NavItem icon={<Home />} label="Home" isActive={activeTab === "home"} onClick={() => navigateTo("home")} />
-        <NavItem icon={<Cake />} label="Cakes" isActive={activeTab === "catalog"} onClick={() => navigateTo("catalog")} />
-        <NavItem icon={<PenTool />} label="Custom" isActive={activeTab === "custom"} onClick={() => navigateTo("custom")} />
-        <NavItem icon={<Truck />} label="Status" isActive={activeTab === "status"} onClick={() => navigateTo("status")} />
-        <NavItem icon={<PhoneCall />} label="Call" isActive={activeTab === "contact"} onClick={() => navigateTo("contact")} />
+      {/* Mobile Bottom Navigation */}
+      <nav className="md:hidden fixed bottom-0 w-full bg-white border-t border-amber-100 px-6 py-3 flex justify-between items-center z-50 shadow-[0_-4px_10px_rgba(0,0,0,0.02)]">
+        <NavItem icon={<Home />} label="Home" isActive={activeTab === "home" && !selectedCake} onClick={() => navigateTo("home")} />
+        <NavItem icon={<Cake />} label="Cakes" isActive={activeTab === "catalog" && !selectedCake} onClick={() => navigateTo("catalog")} />
+        <NavItem icon={<PenTool />} label="Custom" isActive={activeTab === "custom" && !selectedCake} onClick={() => navigateTo("custom")} />
+        <NavItem icon={<Truck />} label="Status" isActive={activeTab === "status" && !selectedCake} onClick={() => navigateTo("status")} />
+        <NavItem icon={<PhoneCall />} label="Call" isActive={activeTab === "contact" && !selectedCake} onClick={() => navigateTo("contact")} />
       </nav>
 
       {/* Toast Notification */}
       {toast && (
         <div className="fixed top-20 left-1/2 -translate-x-1/2 w-[90%] max-w-sm bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-2xl shadow-lg flex items-center gap-3 z-50 fade-in">
           <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-          <p className="font-semibold text-sm">{toast.message}</p>
+          <p className="font-semibold text-sm md:text-base">{toast.message}</p>
         </div>
       )}
     </div>
@@ -155,61 +164,70 @@ function HomeView({ onSelectCake, onBrowse, onCustom }: { onSelectCake: (c: Cake
   return (
     <div className="pb-8">
       {/* Hero Section */}
-      <div className="bg-pink-50 px-6 py-10 text-center rounded-b-3xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-pink-200 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/4"></div>
-        <div className="absolute bottom-0 left-0 w-24 h-24 bg-amber-200 rounded-full blur-2xl opacity-50 translate-y-1/2 -translate-x-1/4"></div>
+      <div className="bg-pink-50 px-6 py-12 md:py-20 md:px-12 text-center md:text-left rounded-b-3xl md:rounded-3xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8 md:mt-4">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-pink-200 rounded-full blur-3xl opacity-40 -translate-y-1/2 translate-x-1/4"></div>
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-amber-200 rounded-full blur-3xl opacity-40 translate-y-1/2 -translate-x-1/4"></div>
         
-        <h2 className="text-3xl font-extrabold text-amber-950 leading-tight relative z-10">
-          Order Fresh Cakes <br/> <span className="text-pink-500">From Home</span>
-        </h2>
-        <p className="mt-3 text-amber-800 text-base font-medium relative z-10">
-          Delicious, eggless, and baked with love for your special moments.
-        </p>
-        
-        <div className="mt-8 flex flex-col gap-3 relative z-10">
-          <button onClick={onBrowse} className="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-3.5 px-6 rounded-2xl shadow-lg shadow-pink-500/30 transition-all active:scale-95 text-lg">
-            Browse Cakes
-          </button>
-          <button onClick={onCustom} className="w-full bg-white hover:bg-amber-50 text-pink-600 border-2 border-pink-100 font-bold py-3.5 px-6 rounded-2xl transition-all active:scale-95 text-lg">
-            Order Custom Cake
-          </button>
+        <div className="relative z-10 md:max-w-xl">
+          <h2 className="text-4xl md:text-6xl font-extrabold text-amber-950 leading-tight">
+            Order Fresh Cakes <br className="hidden md:block"/> <span className="text-pink-500">From Home</span>
+          </h2>
+          <p className="mt-4 text-amber-800 text-lg md:text-xl font-medium">
+            Delicious, eggless, and baked with love for your special moments. Freshly made in our local bakery and ready for same-day pickup.
+          </p>
+          
+          <div className="mt-8 flex flex-col sm:flex-row gap-4">
+            <button onClick={onBrowse} className="w-full sm:w-auto bg-pink-500 hover:bg-pink-600 text-white font-bold py-4 px-8 rounded-2xl shadow-lg shadow-pink-500/30 transition-all active:scale-95 text-lg whitespace-nowrap">
+              Browse Cakes
+            </button>
+            <button onClick={onCustom} className="w-full sm:w-auto bg-white hover:bg-amber-50 text-pink-600 border-2 border-pink-100 font-bold py-4 px-8 rounded-2xl transition-all active:scale-95 text-lg whitespace-nowrap">
+              Order Custom Cake
+            </button>
+          </div>
+        </div>
+
+        {/* Decorative Image for Desktop Hero */}
+        <div className="hidden md:block relative w-80 h-80 rounded-full border-8 border-white shadow-xl overflow-hidden z-10 shrink-0">
+          <Image src="/strawberry_cake.png" alt="Delicious Strawberry Cake" fill className="object-cover" />
         </div>
       </div>
 
       {/* Trust Indicators */}
-      <div className="flex justify-around items-center px-4 py-6 bg-white mt-4 mx-4 rounded-2xl shadow-sm border border-amber-50">
+      <div className="flex justify-around items-center px-4 py-8 md:py-10 bg-white mt-6 mx-4 md:mx-0 rounded-2xl shadow-sm border border-amber-50 md:flex-row flex-col sm:flex-row gap-6">
         <div className="flex flex-col items-center text-center">
-          <div className="bg-amber-100 p-2 rounded-full mb-2"><Star className="w-5 h-5 text-amber-600" fill="currentColor" /></div>
-          <span className="text-xs font-bold text-amber-900">Fresh<br/>Ingredients</span>
+          <div className="bg-amber-100 p-3 rounded-full mb-3"><Star className="w-6 h-6 text-amber-600" fill="currentColor" /></div>
+          <span className="text-sm md:text-base font-bold text-amber-900">Fresh Quality<br/>Ingredients</span>
         </div>
         <div className="flex flex-col items-center text-center">
-          <div className="bg-pink-100 p-2 rounded-full mb-2"><Clock className="w-5 h-5 text-pink-500" /></div>
-          <span className="text-xs font-bold text-amber-900">Same-Day<br/>Pickup</span>
+          <div className="bg-pink-100 p-3 rounded-full mb-3"><Clock className="w-6 h-6 text-pink-500" /></div>
+          <span className="text-sm md:text-base font-bold text-amber-900">Same-Day<br/>Pickup Available</span>
         </div>
         <div className="flex flex-col items-center text-center">
-          <div className="bg-green-100 p-2 rounded-full mb-2"><Heart className="w-5 h-5 text-green-500" fill="currentColor" /></div>
-          <span className="text-xs font-bold text-amber-900">Local<br/>Bakery</span>
+          <div className="bg-green-100 p-3 rounded-full mb-3"><Heart className="w-6 h-6 text-green-500" fill="currentColor" /></div>
+          <span className="text-sm md:text-base font-bold text-amber-900">100% Local<br/>Village Bakery</span>
         </div>
       </div>
 
       {/* Popular Cakes */}
-      <div className="mt-8 px-5">
-        <div className="flex justify-between items-end mb-4">
-          <h3 className="text-xl font-bold text-amber-950">Popular Cakes</h3>
-          <button onClick={onBrowse} className="text-pink-500 font-bold text-sm">See all</button>
+      <div className="mt-12 px-5 md:px-0">
+        <div className="flex justify-between items-end mb-6">
+          <h3 className="text-2xl md:text-3xl font-bold text-amber-950">Popular Cakes</h3>
+          <button onClick={onBrowse} className="text-pink-500 hover:text-pink-600 font-bold text-base md:text-lg transition-colors">See all</button>
         </div>
-        <div className="flex overflow-x-auto gap-4 pb-4 -mx-5 px-5 snap-x">
+        
+        {/* Responsive Grid instead of horizontal scroll for larger screens */}
+        <div className="flex overflow-x-auto md:grid md:grid-cols-3 lg:grid-cols-4 gap-6 pb-6 -mx-5 px-5 md:mx-0 md:px-0 snap-x md:snap-none md:overflow-visible">
           {CAKES.map(cake => (
-            <div key={cake.id} onClick={() => onSelectCake(cake)} className="snap-center shrink-0 w-64 bg-white rounded-3xl p-3 shadow-md border border-amber-50 active:scale-95 transition-transform">
-              <div className="relative h-48 w-full rounded-2xl overflow-hidden bg-amber-100">
+            <div key={cake.id} onClick={() => onSelectCake(cake)} className="cursor-pointer snap-center shrink-0 w-64 md:w-full bg-white rounded-3xl p-4 shadow-md hover:shadow-lg border border-amber-50 active:scale-95 transition-all group">
+              <div className="relative h-48 w-full rounded-2xl overflow-hidden bg-amber-100 mb-4 group-hover:opacity-90 transition-opacity">
                 <Image src={cake.image} alt={cake.name} fill className="object-cover" />
               </div>
-              <div className="mt-3 px-1">
-                <div className="flex justify-between items-start">
-                  <h4 className="font-bold text-lg text-amber-950 leading-tight">{cake.name}</h4>
-                  <span className="font-bold text-pink-500 bg-pink-50 px-2 py-0.5 rounded-lg text-sm">₹{cake.price}</span>
+              <div className="px-1">
+                <div className="flex justify-between items-start mb-1">
+                  <h4 className="font-bold text-xl text-amber-950 leading-tight">{cake.name}</h4>
+                  <span className="font-bold text-pink-600 bg-pink-50 px-2.5 py-1 rounded-lg text-sm whitespace-nowrap">₹{cake.price}</span>
                 </div>
-                <p className="text-amber-700 text-sm mt-1">{cake.size} • {cake.flavor}</p>
+                <p className="text-amber-700 font-medium">{cake.size} • {cake.flavor}</p>
               </div>
             </div>
           ))}
@@ -224,16 +242,16 @@ function CatalogView({ onSelectCake }: { onSelectCake: (c: CakeData) => void }) 
   const filters = ["All", "Birthday", "Wedding", "Chocolate", "Fruit"];
 
   return (
-    <div className="p-5">
-      <h2 className="text-2xl font-bold text-amber-950 mb-4">Our Cakes</h2>
+    <div className="p-5 md:p-8 bg-white md:rounded-3xl shadow-sm border border-amber-50 min-h-[80vh]">
+      <h2 className="text-3xl md:text-4xl font-extrabold text-amber-950 mb-6 text-center md:text-left">Our Cake Menu</h2>
       
       {/* Filters */}
-      <div className="flex overflow-x-auto gap-2 pb-2 -mx-5 px-5 mb-4">
+      <div className="flex flex-wrap md:flex-row overflow-x-auto gap-3 pb-4 mb-6">
         {filters.map(f => (
           <button 
             key={f}
             onClick={() => setFilter(f)}
-            className={`whitespace-nowrap px-5 py-2 rounded-full font-bold text-sm transition-colors ${filter === f ? 'bg-amber-800 text-white shadow-md' : 'bg-white text-amber-800 border border-amber-200'}`}
+            className={`whitespace-nowrap px-6 py-2.5 rounded-full font-bold text-sm md:text-base transition-colors ${filter === f ? 'bg-amber-800 text-white shadow-md' : 'bg-amber-50 text-amber-800 hover:bg-amber-100'}`}
           >
             {f}
           </button>
@@ -241,32 +259,33 @@ function CatalogView({ onSelectCake }: { onSelectCake: (c: CakeData) => void }) 
       </div>
 
       {/* Grid */}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8">
         {CAKES.map(cake => (
-          <div key={cake.id} onClick={() => onSelectCake(cake)} className="bg-white rounded-2xl p-2 shadow-sm border border-amber-100 active:scale-95 transition-transform flex flex-col">
-            <div className="relative h-32 w-full rounded-xl overflow-hidden bg-amber-100 mb-2">
-              <Image src={cake.image} alt={cake.name} fill className="object-cover" />
-            </div>
-            <h4 className="font-bold text-sm text-amber-950 line-clamp-1">{cake.name}</h4>
-            <div className="mt-auto pt-2 flex justify-between items-center">
-              <span className="font-bold text-pink-500 text-sm">₹{cake.price}</span>
-              <button className="bg-amber-100 text-amber-900 px-2 py-1 rounded-lg text-xs font-bold">Select</button>
-            </div>
-          </div>
+          <CakeGridItem key={cake.id} cake={cake} onClick={() => onSelectCake(cake)} />
         ))}
-        {/* Duplicate for visual filling in mockup */}
+        {/* Duplicates for visual filling */}
         {CAKES.map(cake => (
-          <div key={cake.id + "_copy"} onClick={() => onSelectCake(cake)} className="bg-white rounded-2xl p-2 shadow-sm border border-amber-100 active:scale-95 transition-transform flex flex-col">
-            <div className="relative h-32 w-full rounded-xl overflow-hidden bg-amber-100 mb-2">
-              <Image src={cake.image} alt={cake.name} fill className="object-cover" />
-            </div>
-            <h4 className="font-bold text-sm text-amber-950 line-clamp-1">{cake.name}</h4>
-            <div className="mt-auto pt-2 flex justify-between items-center">
-              <span className="font-bold text-pink-500 text-sm">₹{cake.price}</span>
-              <button className="bg-amber-100 text-amber-900 px-2 py-1 rounded-lg text-xs font-bold">Select</button>
-            </div>
-          </div>
+          <CakeGridItem key={cake.id + "_copy"} cake={cake} onClick={() => onSelectCake(cake)} />
         ))}
+        {CAKES.map(cake => (
+          <CakeGridItem key={cake.id + "_copy2"} cake={cake} onClick={() => onSelectCake(cake)} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function CakeGridItem({ cake, onClick }: { cake: CakeData, onClick: () => void }) {
+  return (
+    <div onClick={onClick} className="cursor-pointer bg-white rounded-2xl p-3 shadow-md hover:shadow-xl border border-amber-100 active:scale-95 transition-all flex flex-col group">
+      <div className="relative h-36 md:h-48 w-full rounded-xl overflow-hidden bg-amber-100 mb-3 group-hover:opacity-90 transition-opacity">
+        <Image src={cake.image} alt={cake.name} fill className="object-cover" />
+      </div>
+      <h4 className="font-bold text-base md:text-lg text-amber-950 line-clamp-2 leading-tight">{cake.name}</h4>
+      <p className="text-amber-700 text-sm mt-1 mb-3">{cake.flavor}</p>
+      <div className="mt-auto pt-2 flex justify-between items-center border-t border-amber-50">
+        <span className="font-bold text-pink-600 text-lg">₹{cake.price}</span>
+        <button className="bg-pink-50 hover:bg-pink-100 text-pink-600 px-3 py-1.5 rounded-lg text-sm font-bold transition-colors">Select</button>
       </div>
     </div>
   );
@@ -276,46 +295,72 @@ function CakeDetailView({ cake, onBack, onOrder }: { cake: CakeData, onBack: () 
   const [message, setMessage] = useState("");
   
   return (
-    <div className="bg-white min-h-full pb-24">
-      {/* Header */}
-      <div className="relative h-72 w-full bg-amber-100">
-        <Image src={cake.image} alt={cake.name} fill className="object-cover" />
-        <button onClick={onBack} className="absolute top-4 left-4 bg-white/80 backdrop-blur-sm p-2 rounded-full shadow-md text-amber-900">
-          <ChevronLeft className="w-6 h-6" />
-        </button>
-      </div>
-
-      {/* Details */}
-      <div className="p-6 -mt-6 bg-white rounded-t-3xl relative z-10 shadow-[0_-10px_20px_rgba(0,0,0,0.05)]">
-        <div className="flex justify-between items-start mb-2">
-          <h2 className="text-2xl font-extrabold text-amber-950 leading-tight">{cake.name}</h2>
-          <span className="text-2xl font-extrabold text-pink-500">₹{cake.price}</span>
-        </div>
+    <div className="md:p-8 min-h-full">
+      <div className="bg-white md:rounded-3xl shadow-lg border border-amber-50 overflow-hidden flex flex-col md:flex-row pb-24 md:pb-0">
         
-        <p className="text-amber-700 font-medium">{cake.flavor} • {cake.size}</p>
-
-        <div className="mt-6">
-          <label className="block text-amber-900 font-bold mb-2">Message on Cake</label>
-          <input 
-            type="text" 
-            placeholder="e.g. Happy Birthday Rahul" 
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            className="w-full bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-amber-900 font-medium focus:outline-none focus:ring-2 focus:ring-pink-300"
-          />
+        {/* Mobile Header Image */}
+        <div className="relative h-72 w-full md:w-1/2 md:h-auto bg-amber-100 md:hidden">
+          <Image src={cake.image} alt={cake.name} fill className="object-cover" />
+          <button onClick={onBack} className="absolute top-4 left-4 bg-white/80 backdrop-blur-sm p-2 rounded-full shadow-md text-amber-900">
+            <ChevronLeft className="w-6 h-6" />
+          </button>
         </div>
 
-        <div className="mt-6 bg-amber-50 p-4 rounded-xl border border-amber-100">
-          <h4 className="font-bold text-amber-900 mb-1">Pickup Information</h4>
-          <p className="text-sm text-amber-700">Available for pickup today after 2 hours.</p>
+        {/* Desktop Image */}
+        <div className="hidden md:block relative w-1/2 min-h-[500px] bg-amber-100">
+          <Image src={cake.image} alt={cake.name} fill className="object-cover" />
+          <button onClick={onBack} className="absolute top-6 left-6 bg-white p-3 rounded-full shadow-lg text-amber-900 hover:text-pink-600 hover:scale-105 transition-all">
+            <ChevronLeft className="w-6 h-6" />
+          </button>
         </div>
-      </div>
 
-      {/* Fixed Bottom Action */}
-      <div className="fixed bottom-0 w-full max-w-md bg-white p-4 shadow-[0_-4px_15px_rgba(0,0,0,0.05)] z-30">
-        <button onClick={onOrder} className="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-4 rounded-2xl text-xl shadow-lg shadow-pink-500/30 active:scale-95 transition-transform">
-          Order Now
-        </button>
+        {/* Details Form */}
+        <div className="p-6 md:p-12 -mt-6 md:mt-0 bg-white rounded-t-3xl md:rounded-none relative z-10 flex-1 flex flex-col justify-center">
+          
+          <div className="hidden md:block mb-6">
+            <button onClick={onBack} className="text-amber-600 font-bold hover:text-pink-600 flex items-center gap-1">
+              <ChevronLeft className="w-5 h-5"/> Back to Catalog
+            </button>
+          </div>
+
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-2">
+            <h2 className="text-3xl md:text-5xl font-extrabold text-amber-950 leading-tight">{cake.name}</h2>
+            <span className="text-3xl md:text-4xl font-extrabold text-pink-500 whitespace-nowrap">₹{cake.price}</span>
+          </div>
+          
+          <p className="text-amber-700 font-medium text-lg md:text-xl border-b border-amber-100 pb-6">{cake.flavor} • {cake.size} • 100% Eggless</p>
+
+          <div className="mt-6 md:mt-8">
+            <label className="block text-amber-900 font-bold mb-3 md:text-lg">Message to write on Cake</label>
+            <input 
+              type="text" 
+              placeholder="e.g. Happy Birthday Rahul" 
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              className="w-full bg-amber-50 border-2 border-amber-200 rounded-xl px-5 py-4 text-amber-900 font-medium focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-pink-400 text-lg transition-all"
+            />
+          </div>
+
+          <div className="mt-8 bg-pink-50 p-5 rounded-2xl border border-pink-100 flex items-start gap-4">
+            <div className="bg-white p-2 rounded-full shadow-sm"><Clock className="w-6 h-6 text-pink-500" /></div>
+            <div>
+              <h4 className="font-bold text-amber-900 text-lg">Fast Pickup Available</h4>
+              <p className="text-amber-700">Order now and collect from our store in just 2-3 hours.</p>
+            </div>
+          </div>
+
+          {/* Desktop Order Button */}
+          <button onClick={onOrder} className="hidden md:block w-full mt-10 bg-pink-500 hover:bg-pink-600 text-white font-bold py-5 rounded-2xl text-xl shadow-xl shadow-pink-500/30 active:scale-95 transition-transform">
+            Place Order Now
+          </button>
+        </div>
+
+        {/* Mobile Fixed Bottom Action */}
+        <div className="md:hidden fixed bottom-0 left-0 w-full bg-white p-4 shadow-[0_-4px_15px_rgba(0,0,0,0.05)] z-30">
+          <button onClick={onOrder} className="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-4 rounded-2xl text-xl shadow-lg shadow-pink-500/30 active:scale-95 transition-transform">
+            Order Now
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -323,33 +368,35 @@ function CakeDetailView({ cake, onBack, onOrder }: { cake: CakeData, onBack: () 
 
 function CustomCakeView({ onSubmit }: { onSubmit: () => void }) {
   return (
-    <div className="p-5">
-      <h2 className="text-2xl font-bold text-amber-950 mb-2">Custom Cake</h2>
-      <p className="text-amber-700 font-medium mb-6">Have a design in mind? Upload a photo and describe it, we'll make it happen!</p>
+    <div className="p-5 md:p-8 max-w-2xl mx-auto">
+      <div className="text-center mb-8">
+        <h2 className="text-3xl md:text-4xl font-extrabold text-amber-950 mb-3">Request a Custom Cake</h2>
+        <p className="text-amber-700 font-medium text-lg">Have a dream design? Upload a photo and describe it. We'll bake it to perfection!</p>
+      </div>
 
-      <div className="bg-white p-5 rounded-3xl shadow-sm border border-amber-100">
+      <div className="bg-white p-6 md:p-10 rounded-3xl shadow-lg border border-amber-100">
         
         {/* Upload Box */}
-        <div className="border-2 border-dashed border-amber-300 bg-amber-50 rounded-2xl p-8 flex flex-col items-center justify-center text-center mb-6">
-          <div className="bg-white p-3 rounded-full shadow-sm mb-3">
-            <Upload className="w-6 h-6 text-pink-500" />
+        <div className="border-2 border-dashed border-pink-300 bg-pink-50 hover:bg-pink-100 transition-colors cursor-pointer rounded-2xl p-10 flex flex-col items-center justify-center text-center mb-8">
+          <div className="bg-white p-4 rounded-full shadow-md mb-4">
+            <Upload className="w-8 h-8 text-pink-500" />
           </div>
-          <span className="font-bold text-amber-900">Tap to upload photo</span>
-          <span className="text-xs text-amber-600 mt-1">Show us your dream cake design</span>
+          <span className="font-bold text-xl text-amber-900">Tap to upload a reference photo</span>
+          <span className="text-amber-600 mt-2">JPG, PNG up to 5MB</span>
         </div>
 
         {/* Description */}
-        <div className="mb-6">
-          <label className="block text-amber-900 font-bold mb-2">Describe Your Cake</label>
+        <div className="mb-8">
+          <label className="block text-amber-900 font-bold mb-3 text-lg">Describe Your Cake Ideas</label>
           <textarea 
-            rows={4}
-            placeholder="I want a 2kg vanilla cake shaped like a car for my son's birthday..." 
-            className="w-full bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-amber-900 font-medium focus:outline-none focus:ring-2 focus:ring-pink-300 resize-none"
+            rows={5}
+            placeholder="I want a 2kg vanilla cake shaped like a car for my son's birthday... make the car red!" 
+            className="w-full bg-amber-50 border-2 border-amber-200 rounded-xl px-5 py-4 text-amber-900 font-medium focus:outline-none focus:ring-2 focus:ring-pink-400 text-lg resize-none transition-all"
           ></textarea>
         </div>
 
-        <button onClick={onSubmit} className="w-full bg-amber-800 text-white font-bold py-4 rounded-2xl text-lg shadow-lg active:scale-95 transition-transform">
-          Send Request
+        <button onClick={onSubmit} className="w-full bg-amber-800 hover:bg-amber-900 text-white font-bold py-5 rounded-2xl text-xl shadow-xl active:scale-95 transition-transform">
+          Send Custom Request
         </button>
       </div>
     </div>
@@ -358,44 +405,48 @@ function CustomCakeView({ onSubmit }: { onSubmit: () => void }) {
 
 function OrderStatusView() {
   return (
-    <div className="p-5">
-      <h2 className="text-2xl font-bold text-amber-950 mb-6">Order Status</h2>
+    <div className="p-5 md:p-8 max-w-2xl mx-auto">
+      <h2 className="text-3xl md:text-4xl font-extrabold text-amber-950 mb-8 text-center md:text-left">Track Your Order</h2>
 
-      <div className="bg-white p-6 rounded-3xl shadow-sm border border-amber-100">
-        <h3 className="font-bold text-lg text-amber-900 border-b border-amber-100 pb-3 mb-5">Order #1024</h3>
+      <div className="bg-white p-8 md:p-10 rounded-3xl shadow-lg border border-amber-100">
+        <div className="flex justify-between items-center border-b border-amber-100 pb-5 mb-8">
+          <h3 className="font-bold text-2xl text-amber-900">Order #1024</h3>
+          <span className="bg-pink-100 text-pink-600 font-bold px-4 py-1.5 rounded-full">Preparing</span>
+        </div>
         
-        <div className="relative ml-4">
-          <div className="absolute top-2 left-[11px] h-[calc(100%-24px)] w-0.5 bg-amber-100"></div>
+        <div className="relative ml-6 md:ml-12 mt-4">
+          <div className="absolute top-2 left-[-21px] h-[calc(100%-40px)] w-1 bg-amber-100 rounded-full"></div>
+          <div className="absolute top-2 left-[-21px] h-[50%] w-1 bg-pink-500 rounded-full transition-all duration-1000"></div>
           
           {/* Step 1 */}
-          <div className="relative z-10 flex gap-4 mb-8">
-            <div className="w-6 h-6 rounded-full bg-green-500 border-4 border-white flex items-center justify-center shadow-sm">
-              <CheckCircle className="w-3 h-3 text-white" />
+          <div className="relative z-10 flex gap-6 mb-12">
+            <div className="absolute left-[-32px] w-6 h-6 rounded-full bg-green-500 border-4 border-white flex items-center justify-center shadow-md">
+              <CheckCircle className="w-4 h-4 text-white" />
             </div>
             <div>
-              <h4 className="font-bold text-green-600">Order Received</h4>
-              <p className="text-xs text-amber-600 font-medium">Today, 10:30 AM</p>
+              <h4 className="font-bold text-xl text-green-600 mb-1">Order Received</h4>
+              <p className="text-amber-600 font-medium bg-green-50 inline-block px-3 py-1 rounded-lg">Today, 10:30 AM</p>
             </div>
           </div>
 
           {/* Step 2 */}
-          <div className="relative z-10 flex gap-4 mb-8">
-            <div className="w-6 h-6 rounded-full bg-pink-500 border-4 border-white flex items-center justify-center shadow-sm animate-pulse">
-              <div className="w-2 h-2 bg-white rounded-full"></div>
+          <div className="relative z-10 flex gap-6 mb-12">
+            <div className="absolute left-[-32px] w-6 h-6 rounded-full bg-pink-500 border-4 border-white flex items-center justify-center shadow-md animate-pulse">
+              <div className="w-2.5 h-2.5 bg-white rounded-full"></div>
             </div>
             <div>
-              <h4 className="font-bold text-amber-950">In Preparation</h4>
-              <p className="text-xs text-amber-600 font-medium">We are baking your cake!</p>
+              <h4 className="font-bold text-xl text-amber-950 mb-1">In Preparation</h4>
+              <p className="text-amber-700 font-medium">Chef is currently baking and decorating your cake!</p>
             </div>
           </div>
 
           {/* Step 3 */}
-          <div className="relative z-10 flex gap-4">
-            <div className="w-6 h-6 rounded-full bg-amber-200 border-4 border-white flex items-center justify-center shadow-sm">
+          <div className="relative z-10 flex gap-6">
+            <div className="absolute left-[-32px] w-6 h-6 rounded-full bg-amber-200 border-4 border-white flex items-center justify-center shadow-md">
             </div>
-            <div>
-              <h4 className="font-bold text-amber-400">Ready for Pickup</h4>
-              <p className="text-xs text-amber-400 font-medium">Estimated: 12:30 PM</p>
+            <div className="opacity-50">
+              <h4 className="font-bold text-xl text-amber-900 mb-1">Ready for Pickup</h4>
+              <p className="text-amber-600 font-medium">Estimated: 12:30 PM</p>
             </div>
           </div>
         </div>
@@ -407,38 +458,46 @@ function OrderStatusView() {
 
 function ContactView() {
   return (
-    <div className="p-5">
-      <h2 className="text-2xl font-bold text-amber-950 mb-2">Contact Us</h2>
-      <p className="text-amber-700 font-medium mb-6">Need help? We are just a call away.</p>
+    <div className="p-5 md:p-8 max-w-2xl mx-auto">
+      <div className="text-center mb-8">
+        <h2 className="text-3xl md:text-4xl font-extrabold text-amber-950 mb-3">Get in Touch</h2>
+        <p className="text-amber-700 font-medium text-lg">Have a question or need to change your order? We are always here to help.</p>
+      </div>
 
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-6">
         {/* Call Button */}
-        <a href="tel:1234567890" className="bg-amber-800 text-white p-6 rounded-3xl flex items-center gap-4 shadow-md active:scale-95 transition-transform">
-          <div className="bg-white/20 p-3 rounded-full">
-            <PhoneCall className="w-8 h-8 text-white" />
+        <a href="tel:1234567890" className="bg-amber-800 hover:bg-amber-900 text-white p-8 rounded-3xl flex items-center gap-6 shadow-xl active:scale-95 transition-all group">
+          <div className="bg-white/20 p-4 rounded-full group-hover:scale-110 transition-transform">
+            <PhoneCall className="w-10 h-10 text-white" />
           </div>
           <div>
-            <h3 className="font-bold text-xl">Call Bakery Owner</h3>
-            <p className="text-amber-200 text-sm font-medium">Tap to dial instantly</p>
+            <h3 className="font-bold text-2xl md:text-3xl mb-1">Call Bakery Owner</h3>
+            <p className="text-amber-200 font-medium text-lg">Click to dial instantly</p>
           </div>
         </a>
 
         {/* WhatsApp Button */}
-        <a href="#" className="bg-green-500 text-white p-6 rounded-3xl flex items-center gap-4 shadow-md active:scale-95 transition-transform">
-          <div className="bg-white/20 p-3 rounded-full">
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        <a href="#" className="bg-green-500 hover:bg-green-600 text-white p-8 rounded-3xl flex items-center gap-6 shadow-xl active:scale-95 transition-all group">
+          <div className="bg-white/20 p-4 rounded-full group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
           </div>
           <div>
-            <h3 className="font-bold text-xl">WhatsApp Us</h3>
-            <p className="text-green-100 text-sm font-medium">Chat for quick questions</p>
+            <h3 className="font-bold text-2xl md:text-3xl mb-1">WhatsApp Us</h3>
+            <p className="text-green-100 font-medium text-lg">Chat with us for quick questions</p>
           </div>
         </a>
       </div>
 
-      <div className="mt-8 bg-white p-5 rounded-3xl border border-amber-100 shadow-sm text-center">
-        <h4 className="font-bold text-amber-900 mb-2">Shop Address</h4>
-        <p className="text-amber-700 font-medium">123 Main Market Road,<br/>Near City Square, Village</p>
-        <p className="text-amber-700 font-medium mt-2">Open: 9:00 AM - 9:00 PM</p>
+      <div className="mt-10 bg-white p-8 rounded-3xl border border-amber-100 shadow-lg text-center flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="md:text-left">
+          <h4 className="font-extrabold text-2xl text-amber-900 mb-2">Visit Our Shop</h4>
+          <p className="text-amber-700 font-medium text-lg leading-relaxed">123 Main Market Road,<br/>Near City Square, Village</p>
+        </div>
+        <div className="bg-amber-50 px-6 py-4 rounded-2xl border border-amber-200">
+          <p className="text-amber-900 font-bold mb-1">Opening Hours</p>
+          <p className="text-amber-700 font-medium">9:00 AM - 9:00 PM</p>
+          <p className="text-amber-700 font-medium">Everyday</p>
+        </div>
       </div>
     </div>
   );
@@ -454,7 +513,7 @@ function NavItem({ icon, label, isActive, onClick }: { icon: React.ReactNode, la
       <div className={`p-1.5 rounded-xl transition-all ${isActive ? 'bg-pink-50 scale-110' : ''}`}>
         {icon}
       </div>
-      <span className={`text-[10px] font-bold ${isActive ? 'opacity-100' : 'opacity-80'}`}>{label}</span>
+      <span className={`text-[10px] sm:text-xs font-bold ${isActive ? 'opacity-100' : 'opacity-80'}`}>{label}</span>
     </button>
   );
 }
